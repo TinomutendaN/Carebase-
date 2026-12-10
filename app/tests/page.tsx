@@ -4,7 +4,7 @@ import { TestsSummary } from "@/components/screens/tests/TestsSummary";
 import { Banner } from "@/components/ui/Banner";
 import { Button } from "@/components/ui/Button";
 import { IconChip } from "@/components/ui/IconChip";
-import { GlobeIcon, LogoIcon } from "@/components/ui/icons";
+import { LogoIcon } from "@/components/ui/icons";
 import { getRun, runChoice } from "@/lib/db/queries/tests";
 
 /**
@@ -28,15 +28,9 @@ export default function TestsPage({ searchParams }: PageProps<"/tests">) {
             <h1 className="m-0 text-xl font-bold">Assistant test results</h1>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-xl border border-field-border bg-surface px-3.5 py-2 text-[13px] font-semibold text-nav-text">
-            <GlobeIcon className="text-[#15803D]" />
-            Public page · no sign-in needed
-          </span>
-          <Button href="/" size="bar">
-            Sign in to the demo
-          </Button>
-        </div>
+        <Button href="/" size="bar">
+          Sign in
+        </Button>
       </header>
       <main className="mx-auto box-border flex w-full max-w-[1280px] flex-col gap-[22px] px-10 pt-7 pb-11 max-sm:px-4">
         <Suspense fallback={<TestsSkeleton />}>
