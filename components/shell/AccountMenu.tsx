@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { SwitchRoleIcon } from "@/components/ui/icons";
@@ -10,7 +9,6 @@ import { SwitchRoleIcon } from "@/components/ui/icons";
  * the card with Sign out (DELETE /api/session), which returns to Sign in.
  */
 export function AccountMenu() {
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
@@ -45,8 +43,11 @@ export function AccountMenu() {
       setError(true);
       return;
     }
-    router.push("/");
-    router.refresh();
+    // A full page load, not router.push + refresh: those race (the refresh re-renders the
+    // signed-in page, whose layout redirects too) and the menu can hang on "Signing out…".
+    // It also drops any signed-in pages held in the client router cache.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- deliberate full load, see above
+    window.location.assign("/");
   }
 
   return (
