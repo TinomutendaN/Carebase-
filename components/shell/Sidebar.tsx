@@ -10,12 +10,12 @@ import {
   IntakeIcon,
   LogoIcon,
   PatientsIcon,
-  SwitchRoleIcon,
   TasksIcon,
   TestsIcon,
   type IconProps,
 } from "@/components/ui/icons";
 import { SidebarLink } from "@/components/shell/SidebarLink";
+import { SwitchRoleMenu } from "@/components/shell/SwitchRoleMenu";
 
 export type SidebarCounts = { intake?: number; tasks?: number };
 
@@ -108,14 +108,7 @@ export function Sidebar({ role, account, counts = {}, activeHref }: {
           <span className="truncate text-[13px] font-semibold">{account.name}</span>
           <span className="text-xs text-label">{ROLE_LABELS[role]}</span>
         </div>
-        <Link
-          href="/"
-          aria-label="Switch role"
-          title="Switch role"
-          className="flex size-8 items-center justify-center rounded-lg text-label hover:bg-divider hover:text-ink"
-        >
-          <SwitchRoleIcon />
-        </Link>
+        <SwitchRoleMenu role={role} />
       </div>
     </nav>
   );
