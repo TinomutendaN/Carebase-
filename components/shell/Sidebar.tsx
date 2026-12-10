@@ -15,7 +15,7 @@ import {
   type IconProps,
 } from "@/components/ui/icons";
 import { SidebarLink } from "@/components/shell/SidebarLink";
-import { SwitchRoleMenu } from "@/components/shell/SwitchRoleMenu";
+import { AccountMenu } from "@/components/shell/AccountMenu";
 
 export type SidebarCounts = { intake?: number; tasks?: number };
 
@@ -102,13 +102,13 @@ export function Sidebar({ role, account, counts = {}, activeHref }: {
         })}
       </div>
 
-      <div className="flex items-center gap-2.5 rounded-[14px] border border-[#E8EBF3] bg-surface-muted p-3">
+      <div className="relative flex items-center gap-2.5 rounded-[14px] border border-[#E8EBF3] bg-surface-muted p-3">
         <Avatar initials={account.initials} gradient={ACCOUNT_GRADIENT} size={38} online />
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-[13px] font-semibold">{account.name}</span>
           <span className="text-xs text-label">{ROLE_LABELS[role]}</span>
         </div>
-        <SwitchRoleMenu role={role} />
+        <AccountMenu />
       </div>
     </nav>
   );
