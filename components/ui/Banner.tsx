@@ -8,7 +8,7 @@ export function Banner() {
       className="flex items-center justify-center gap-2 bg-banner/90 px-4 py-[7px] text-center text-xs font-medium text-banner-text"
     >
       <InfoIcon />
-      <span>Synthetic data only. Every patient in this demo is generated and fictional.</span>
+      <span>Synthetic data only. Every patient in Carebase is generated and fictional.</span>
     </div>
   );
 }

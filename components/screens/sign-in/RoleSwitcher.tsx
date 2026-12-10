@@ -50,7 +50,7 @@ export function RoleSwitcher({ accounts }: { accounts: Partial<Record<Role, stri
   return (
     <div className="box-border flex w-full max-w-[520px] flex-col gap-6 rounded-3xl border border-hairline/90 bg-surface p-10 shadow-[0_1px_2px_rgba(40,52,120,0.05),0_24px_60px_rgba(40,52,120,0.12)] max-sm:p-6">
       <div className="flex flex-col gap-2">
-        <h2 className="m-0 text-[28px] font-bold">Sign in to the demo</h2>
+        <h2 className="m-0 text-[28px] font-bold">Sign in</h2>
         <p className="m-0 text-[15px] leading-normal text-secondary">Choose a role. Each one sees different screens and data.</p>
       </div>
 
@@ -86,7 +86,7 @@ export function RoleSwitcher({ accounts }: { accounts: Partial<Record<Role, stri
                 <span className="text-base font-semibold text-ink">{ROLE_LABELS[r]}</span>
                 <span className="text-[13px] leading-[1.45] text-secondary">{ROLE_SUMMARIES[r]}</span>
                 <span className="text-xs text-secondary">
-                  {email ? `Demo account: ${email}` : "No demo account has this role"}
+                  {email ? `Account: ${email}` : "No account has this role"}
                 </span>
               </span>
               {on && <CheckCircleIcon size={22} strokeWidth={2.4} className="flex-none text-[#3056D3]" />}

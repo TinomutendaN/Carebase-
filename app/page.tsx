@@ -34,7 +34,7 @@ function RoleSwitcherFallback() {
   return (
     <div
       aria-busy="true"
-      aria-label="Loading demo accounts"
+      aria-label="Loading accounts"
       className="box-border h-[560px] w-full max-w-[520px] rounded-3xl border border-hairline/90 bg-surface shadow-card"
     />
   );
