@@ -15,6 +15,7 @@
     "samples": "tsx --env-file=.env.local scripts/make-samples.ts",
     "db:follow-ups": "tsx --env-file=.env.local scripts/follow-ups.ts",
     "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "db:reset": "tsx --env-file=.env.local scripts/reset-demo.ts",
     "demo:lab": "tsx --env-file=.env.local scripts/demo-lab.ts",
     "evidence:build": "tsx --env-file=.env.local scripts/build-evidence.ts",
     "test:assistant": "tsx --env-file=.env.local scripts/run-tests.ts",
