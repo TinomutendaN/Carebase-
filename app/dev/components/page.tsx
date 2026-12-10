@@ -71,9 +71,9 @@ const sleep = [6.3, 6.0, 6.5, 5.9, 6.2, 5.7, 6.0, 6.3, 5.9, 6.2, 5.5, 6.0, 6.2, 
 const steps = [3900, 4300, 4100, 4700, 4500, 5100, 4700, 4900, 5300, 5100, 5500, 5100, 5700, 5500];
 
 const ACCOUNTS = {
-  front_desk: { name: "Demo Front Desk", initials: "FD" },
-  clinician: { name: "Demo Clinician", initials: "CL" },
-  admin: { name: "Demo Admin", initials: "AD" },
+  front_desk: { name: "Jordan Lee", initials: "JL" },
+  clinician: { name: "Dr. Priya Shah", initials: "PS" },
+  admin: { name: "Alex Morgan", initials: "AM" },
 } as const;
 
 const TOKENS: [string, string][] = [

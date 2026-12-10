@@ -8,10 +8,10 @@ import { Pool } from "@neondatabase/serverless";
 
 const DEMO_ACCOUNTS_SQL = `
   INSERT INTO accounts (email, name, initials, role) VALUES
-    ('frontdesk@carebase.demo', 'Demo Front Desk', 'FD', 'front_desk'),
-    ('clinician@carebase.demo', 'Demo Clinician',  'CL', 'clinician'),
-    ('admin@carebase.demo',     'Demo Admin',      'AD', 'admin')
-  ON CONFLICT (email) DO NOTHING
+    ('frontdesk@carebase.demo', 'Jordan Lee',     'JL', 'front_desk'),
+    ('clinician@carebase.demo', 'Dr. Priya Shah', 'PS', 'clinician'),
+    ('admin@carebase.demo',     'Alex Morgan',    'AM', 'admin')
+  ON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name, initials = EXCLUDED.initials
 `;
 
 /** Step 9: the test runner's accounts. Hidden from Sign in; their questions skip the public cap. */
@@ -38,7 +38,7 @@ async function main() {
     );
     console.log(`Schema applied. ${rows.length} tables:`);
     for (const row of rows) console.log(`  ${row.table_name}`);
-    console.log(`Demo accounts inserted: ${seeded.rowCount} (existing ones are left as they are).`);
+    console.log(`Demo accounts inserted or renamed: ${seeded.rowCount} (roles are left as they are).`);
   } finally {
     await pool.end();
   }
